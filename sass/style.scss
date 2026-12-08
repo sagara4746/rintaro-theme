@@ -1,0 +1,35 @@
+// abstracts（変数・ミックスイン）
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
+@use 'abstracts/functions' as *;
+
+// base
+@use 'base/reset' as *;
+@use 'base/typography' as *;
+@use 'base/base' as *;
+
+// layout
+@use 'layout/header' as *;
+@use 'layout/footer' as *;
+@use 'layout/nav' as *;
+@use 'layout/footer-fixed' as *;
+
+// components
+@use 'components/button' as *;
+@use 'components/card' as *;
+@use 'components/section-title' as *;
+@use 'components/breadcrumb' as *;
+@use 'components/badge' as *;
+@use 'components/cta-tel' as *;
+@use 'components/page-top' as *;
+@use 'components/access-info' as *;
+@use 'components/page-title' as *;
+
+// page
+@use 'pages/top' as *;
+@use 'pages/about' as *;
+@use 'pages/menu' as *;
+@use 'pages/course' as *;
+@use 'pages/takeout' as *;
+@use 'pages/trivia' as *;
+@use 'pages/access' as *;

@@ -1,0 +1,88 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// ボタン共通
+// ===========================
+
+// ベースボタン（ネイビー）
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 18px;
+  font-size: 1.3rem;
+  font-family: $font-sans;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 2px;
+  transition: background-color $transition, color $transition;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  @include pc {
+    font-size: 1.4rem;
+  }
+}
+
+// ネイビー枠
+.btn--outline {
+  color: $color-white;
+  background-color: $color-navy;
+  border: 1px solid $color-navy;
+
+  &:hover {
+    color: $color-navy;
+    background-color: $color-white;
+  }
+}
+
+// 塗り（ネイビー背景）
+.btn--navy {
+  color: $color-white;
+  background-color: $color-navy;
+  border: 1px solid $color-navy;
+
+  &:hover {
+    background-color: color.scale($color-navy, $lightness: -8%);
+  }
+}
+
+// 塗り（ゴールド背景）
+.btn--gold {
+  color: $color-brown;
+  background-color: $color-gold;
+  border: 1px solid $color-gold;
+
+  &:hover {
+    background-color: color.scale($color-gold, $lightness: -8%);
+  }
+}
+
+// サイズ小
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 1.2rem;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// サイズ大
+.btn--lg {
+  padding: 12px 24px;
+  font-size: 1.5rem;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}

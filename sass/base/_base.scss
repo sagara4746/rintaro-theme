@@ -1,0 +1,71 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// ページ共通
+// ===========================
+
+// ヘッダー固定分の押し上げ
+body {
+  padding-top: $header-height-sp;
+  background-color: $color-off-white;
+  @include pc {
+    padding-top: $header-height-pc;
+  }
+}
+
+// SP固定フッター分の余白
+// （footerの padding-bottom で対応済み。
+//   コンテンツが短いページのみ追加で必要になる場合がある）
+.main {
+  min-height: calc(100dvh - 60px - 200px);
+}
+
+// ===========================
+// ユーティリティ
+// ===========================
+
+// SPのみ改行
+.u-br-sp {
+  display: inline;
+
+  @include pc {
+    display: none;
+  }
+}
+
+// PCのみ改行
+.u-br-pc {
+  display: none;
+
+  @include pc {
+    display: inline;
+  }
+}
+
+// 表示・非表示
+.u-hidden-sp {
+  @include sp {
+    display: none!important;
+  }
+}
+
+.u-hidden-pc {
+  @include pc {
+    display: none!important;
+  }
+}
+
+// テキスト寄せ
+.u-text-center {
+  text-align: center;
+}
+
+.u-text-left {
+  text-align: left;
+}
+
+.u-text-right {
+  text-align: right;
+}

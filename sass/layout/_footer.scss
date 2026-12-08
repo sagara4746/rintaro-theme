@@ -1,0 +1,169 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// FOOTER
+// ===========================
+.footer {
+  position: relative;
+  color: $color-white;
+  color: rgba($color-white, 0.8);
+  background-color: $color-navy;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../../assets/images/common/seigaiha.svg');
+    background-repeat: repeat;
+    background-size: 90px 45px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to left, #000 0%, transparent 85%);
+  }
+}
+
+.footer__inner,
+.footer__copy {
+  position: relative;
+}
+
+.footer__inner {
+  @include container;
+
+  padding-block: 40px 28px;
+
+  @include pc {
+    padding-block: 60px 28px;
+  }
+}
+
+// フッター上段
+.footer__main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @include pc {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+// ロゴ＋店舗情報エリア
+.footer__info {
+  max-width: 340px;
+  
+  @include pc {
+    flex: 0 0 340px;
+  }
+}
+
+.footer__logo {
+  margin-bottom: 28px;
+
+  img {
+  width: 180px;
+  height: 140px;
+  object-fit: contain;
+  }
+}
+
+// 住所・基本情報
+.footer__address {
+  font-style: normal;
+}
+
+.footer__address-row {
+  display: flex;
+  font-size: 1.4rem;
+  line-height: 1.8;
+
+  dt {
+    flex: 0 0 92px;
+  }
+
+  dd {
+    flex: 1;
+
+  span {
+    font-size: 1.4rem;
+  }
+
+  a {
+    color: inherit;
+    transition: color $transition;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+@include pc {
+  font-size: 1.6rem;
+  line-height: 1.8;
+}
+}
+
+
+// フッターナビ
+.footer__nav {
+  @include pc {
+    flex: 0 0 400px;
+  }
+}
+
+.footer__nav-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 0px;
+
+  @include pc {
+    grid-template-columns: repeat(2, 200px);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $color-white;
+    font-size: 1.4rem;
+    font-family: $font-serif;
+    font-weight: 500;
+    line-height: 1.5;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    @include pc {
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+  }
+}
+
+// コピーライト
+.footer__copy {
+  padding: 20px $content-padding-sp calc(20px + #{$sp-footer-btn-height});
+  text-align: center;
+  border-top: 1px solid rgba($color-white, 0.85);
+
+  @include pc {
+    padding-block: 20px;
+  }
+
+  small {
+    color: $color-white;
+    font-size: 1.3rem;
+    font-family: $font-serif;
+    letter-spacing: 0.05em;
+  }
+}
+

@@ -1,0 +1,275 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$color-step-arrow: #f4b65f; // 手順の矢印（オレンジ）
+
+// ===========================
+// ご注文の流れ
+// ===========================
+.takeout-flow {
+  padding-block: 40px 48px;
+  background-color: $color-cream;
+
+  @include pc {
+    padding-block: 56px 64px;
+  }
+}
+
+.takeout-flow__inner {
+  @include container;
+}
+
+.takeout-flow__lead {
+  margin-top: 16px;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.9;
+
+  @include pc {
+    margin-top: 20px;
+    font-size: 1.6rem;
+  }
+}
+
+.takeout-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 24px;
+
+  @include pc {
+    flex-direction: row;
+    gap: 55px;
+    max-width: 1050px;
+    margin: 32px auto 0;
+  }
+}
+
+.takeout-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 16px 20px 20px;
+  background-color: $color-white;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  // 手順の矢印（SPは下向き／PCは右向き）
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -23px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid $color-step-arrow;
+    transform: translateX(-50%) rotate(90deg);
+
+    @include pc {
+      top: 50%;
+      right: -36px;
+      bottom: auto;
+      left: auto;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.takeout-step__title {
+  color: $color-text;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.takeout-step__text {
+  margin-top: 4px;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.8;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+.takeout-step__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: $color-navy;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+}
+
+// ===========================
+// お持ち帰りメニュー
+// ===========================
+
+.takeout-menu {
+  padding-block: 40px 56px;
+  background-color: $color-sand;
+  background-image: url('../../assets/images/takeout/takeout-bg.png');
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 100% auto;
+
+  @include pc {
+    padding-block: 56px 72px;
+  }
+}
+
+.takeout-menu__inner {
+  @include container;
+}
+
+.takeout-menu__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+
+  @include pc {
+    flex-direction: row;
+    gap: 50px;
+    align-items: flex-start;
+    margin-top: 32px;
+  }
+}
+
+.takeout-menu__photo {
+  flex-shrink: 0;
+
+  @include pc {
+    flex: 0 0 480px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 368;
+    object-fit: cover;
+    background-color: $color-gray;
+  }
+}
+
+.takeout-menu__caption {
+  margin-top: 6px;
+  color: $color-sub;
+  font-size: 1.4rem;
+}
+
+.takeout-menu__info {
+  @include pc {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// 価格
+.takeout-price {
+  @include pc {
+    max-width: 420px;
+  }
+}
+
+.takeout-price__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid $color-gold;
+}
+
+.takeout-price__name {
+  color: $color-gold-dk;
+  font-size: 2.2rem;
+  font-family: $font-serif;
+  font-weight: 500;
+}
+
+.takeout-price__kind {
+  margin-left: 14px;
+  color: $color-text;
+  font-size: 1.4rem;
+  font-family: $font-sans;
+}
+
+.takeout-price__amount {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: $color-text;
+}
+
+.takeout-price__per {
+  font-size: 1.4rem;
+}
+
+.takeout-price__num {
+  font-size: 2.6rem;
+  font-family: $font-serif;
+  line-height: 1.2;
+
+  small {
+    margin-left: 2px;
+    font-size: 1.4rem;
+  }
+}
+
+.takeout-menu__note {
+  margin-top: 24px;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.9;
+
+  @include pc {
+    margin-top: 40px;
+    font-size: 1.5rem;
+  }
+}
+
+// ご注文の際のお願い
+.takeout-notice {
+  margin-top: 32px;
+
+  @include pc {
+    margin-top: 40px;
+  }
+}
+
+.takeout-notice__title {
+  padding-left: 10px;
+  color: $color-text;
+  font-family: $font-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+  border-left: 4px solid $color-reserve;
+
+  @include pc {
+    font-size: 1.8rem;
+  }
+}
+
+.takeout-notice__list {
+  margin-top: 12px;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.9;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,6 @@
+# OS・エディタ関連
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+assets/css/*.map

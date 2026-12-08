@@ -1,0 +1,428 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// HEADER
+// ===========================
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: $color-white;
+  transition: box-shadow $transition;
+
+  &.is-scrolled {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+// ===========================
+// 上段（TEL・ご予約）
+// ===========================
+.header__inner {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: $header-height-sp;
+
+  @include pc {
+    align-items: flex-start;
+    height: $header-height-pc;
+    padding-top: 27px;
+  }
+}
+
+// ===========================
+// 左：ロゴ
+// ===========================
+.header__logo {
+  flex-shrink: 0;
+
+  img {
+    width: auto;
+    height: 60px;
+
+    @include pc {
+      width: 160px;
+      height: 124px;
+    }
+  }
+}
+
+// ===========================
+// 右：2段
+// ===========================
+.header__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+
+  @include pc {
+    gap: 28px
+  }
+}
+
+// 上段（ご予約・TEL）
+.header__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  white-space: nowrap;
+  
+  @include pc {
+    gap: 12px;
+    height: 40px;
+  }
+}
+
+.header__reserve-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  color: $color-white;
+  font-size: 1.0rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: #a30a5c;
+  border-radius: 2px;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  @include pc {
+    padding: 7px 16px;
+    font-size: 1.3rem
+  }
+}
+
+.header__tel-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px
+}
+
+.header__tel-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: $color-navy;
+
+  @include pc {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.header__tel-link {
+  color: $color-navy;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: color $transition;
+
+  &:hover {
+    color: color.scale($color-navy, $lightness: 20%);
+  }
+
+  @include pc {
+    font-size: 2.4rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ===========================
+// 下段（ロゴ・ナビ・クーポン）
+// ===========================
+.header__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(20px, 3vw, 32px);
+  height: 40px;
+}
+
+// PCナビ（SPでは非表示）
+.header__nav {
+  display: none;
+
+  @include pc {
+    display: block;
+  }
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 48px);
+
+  a {
+    padding-bottom: 2px;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: $color-text;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid transparent;
+    transition: border-color $transition, color $transition;
+
+    &:hover,
+    &.is-current {
+      color: $color-navy;
+      border-bottom-color: $color-gold;
+    }
+  }
+}
+
+// ===========================
+// スクロール時の縮小（PCのみ）
+// ===========================
+@include pc {
+.header__inner {
+  transition: height $transition, padding-top $transition;
+}
+
+.header__logo img {
+  transition: width $transition, height $transition;
+}
+
+.header__right {
+  transition: gap $transition, margin-top $transition;
+}
+
+.header__top,
+.header__bottom {
+  transition: height $transition;
+}
+
+.header__coupon-btn {
+  transition: opacity $transition, padding $transition, font-size $transition;
+}
+
+.header.is-shrink {
+  .header__inner {
+    height: $header-height-pc-shrink;
+    padding-top: 10px;
+  }
+
+
+.header__logo img {
+  width: 90px;
+  height: 70px;
+}
+
+.header__right {
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.header__top {
+  height: 28px;
+}
+
+.header__bottom {
+  height: 30px;
+}
+
+.header__reserve-btn {
+  padding: 4px 12px;
+  font-size: 1.2rem;
+}
+
+.header__tel-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.header__tel-link {
+  font-size: 2.0rem;
+}
+
+.header__nav-list a {
+  font-size: 1.5rem;
+}
+
+.header__coupon-btn {
+  padding: 2px 14px;
+  font-size: 1.5rem
+}
+}
+}
+
+// 得々クーポンボタン
+.header__coupon-btn {
+  display: none;
+
+  @include pc {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 16px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $color-white;
+    white-space: nowrap;
+    border-radius: 2px;
+    background-color: $color-gold;
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+// ===========================
+// ハンバーガーボタン（SPのみ）
+// ===========================
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+
+  @include pc {
+    display: none;
+  }
+}
+
+.hamburger__line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: $color-navy;
+  border-radius: 2px;
+  transition: transform $transition, opacity $transition;
+  transform-origin: center;
+}
+
+// ハンバーガー 変形
+.hamburger.is-open {
+  .hamburger__line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger__line:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger__line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+// ===========================
+// SP ドロワーナビ
+// ===========================
+.sp-nav {
+  position: fixed;
+  top: $header-height-sp;
+  right: 0;
+  bottom: $sp-footer-btn-height;
+  width: 280px;
+//  height: 100dvh;
+  padding-bottom: 24px;
+//  padding-top: $header-height-sp;
+  background-color: $color-white;
+  z-index: 99;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform $transition;
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  @include pc {
+    display: none;
+  }
+}
+
+.sp-nav__list {
+  li {
+    border-bottom: 1px solid $color-border;
+  }
+
+  a {
+    display: block;
+    padding: 16px 24px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: $color-text;
+    transition: background-color $transition, color $transition;
+
+    &:hover {
+      color: $color-navy;
+      background-color: $color-light-bl;
+    }
+  }
+
+  .sp-nav__coupon {
+    padding: 20px 24px 8px;
+    border-bottom: 0;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      font-weight: 700;
+      background-color: $color-gold;
+      border-radius: 2px;
+
+      &:hover {
+        color: $color-navy;
+        background-color: $color-light-bl;
+      }
+    }
+  }
+}
+
+.sp-nav__tel {
+  margin: 24px 24px 0;
+  padding: 16px;
+  border-radius: 2px;
+  background-color: $color-light-bl;
+  text-align: center;
+
+    span {
+      display: block;
+      margin-bottom: 4px;
+      color: $color-sub;
+      font-size: 1.2rem;
+    }
+
+    a {
+    display: block;
+    font-size: 2.0rem;
+    color: $color-navy;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ===========================
+// オーバーレイ（ドロワー背景）
+// ===========================
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  &.is-open {
+    display: block;
+  }
+}
+

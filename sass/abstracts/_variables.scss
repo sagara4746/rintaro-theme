@@ -1,0 +1,76 @@
+// ==============================
+// カラーパレット
+// ==============================
+$color-navy:      #1a3a5c;
+$color-gold:      #c8a96e;
+$color-gold-dk:   #7a5500;
+$color-brown:     #3a2200;
+$color-white:     #ffffff;
+$color-cream:     #fbf7f0;
+$color-off-white: #fafaf8;
+$color-light-bl:  #eaf0f6;
+$color-gray:      #f5f5f3;
+$color-green:     #1e6b3c;
+$color-text:      #1a1a1a;
+$color-sub:       #555555;
+$color-note:      #888888;
+$color-border:    #cccccc;
+$color-icon-navy: #1A3A5C;
+$color-icon-pink: #C0457A;
+$color-reserve:   #a30a5c;
+$color-sand:      #efe6d3;
+$color-tab:       #4f6d94;
+$color-ribbon:    #2d8bd0;
+$color-course-1:  #78865e;
+$color-course-2:  #ad7e36;
+$color-course-3:  #8b3333;
+$color-band:      #FAFAF8;
+$color-band-line: #e4dccb;
+$color-course-1: #78865e;
+$color-course-2: #ad7e36;
+$color-course-3: #8b3333;
+$color-band:     #FAFAF8;
+$color-band-line:#e4dccb;
+
+// ==============================
+// フォント
+// ==============================
+$font-serif: 'Noto Serif JP', YuMincho, serif;
+$font-sans: 'Noto Sans JP', YuGothic, sans-serif;
+
+// ==============================
+// レイアウト
+// ==============================
+$content-width: 1100px;
+$content-padding-pc: 40px; // $padding-pcから変更
+$content-padding-sp: 16px; // $padding-spから変更
+
+// ==============================
+// セッション余白
+// ==============================
+$section-padding-pc: 100px; // $section-gap-pcから変更
+$section-padding-sp: 48px;  // $section-gap-spから変更
+
+// ==============================
+// ブレークポイント
+// ==============================
+$bp-pc: 1024px;
+$bp-tab: 768px; // このまま使用
+$bp-sp: 767px;
+
+// ===========================
+// トランジション
+// ===========================
+$transition: 0.3s ease;
+
+// ===========================
+// ヘッダーの高さ
+// ===========================
+$header-height-sp: 90px;
+$header-height-pc: 178px;
+$header-height-pc-shrink: 90px;
+
+// ===========================
+// SP固定フッターの高さ
+// ===========================
+$sp-footer-btn-height: 52px;

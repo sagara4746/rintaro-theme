@@ -1,0 +1,68 @@
+@use 'variables' as *;
+
+// コンテンツ幅センターリング
+@mixin container {
+  width: 100%;
+  max-width: $content-width + ($content-padding-pc * 2);
+  margin-inline: auto;
+  padding-inline: $content-padding-sp; // $padding-spから変更
+
+  @include pc {
+    padding-inline: $content-padding-pc; // $padding-pcから変更
+  }
+}
+
+// メディアクエリ
+@mixin pc {
+  @media screen and (min-width: ($bp-pc + 1)) {
+    @content;
+  }
+}
+
+@mixin sp {
+  @media screen and (max-width: $bp-sp) {
+    @content;
+  }
+}
+
+@mixin tab {
+  @media screen and (max-width: $bp-tab) {
+    @content;
+  }
+}
+
+// フレックスセンター
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ホバーアクション
+@mixin hover {
+  transition: opacity $transition;
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+// ゴールド左ボーダー（セクションタイトル装飾）
+@mixin gold-bar {
+  padding-left: 12px;
+  border-left: 3px solid $color-gold;
+}
+
+// ボタン共通
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-family: $font-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity $transition;
+  &:hover {
+    opacity: 0.8;
+  }
+}

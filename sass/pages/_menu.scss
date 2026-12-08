@@ -1,0 +1,287 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// 纏鮨 凛太郎の定番
+// ===========================
+
+.menu-teiban {
+  padding-block: $section-padding-sp;
+  background-color: $color-white;
+
+  @include pc {
+    padding-block: $section-padding-pc;
+  }
+}
+
+
+.menu-teiban__inner {
+  @include container;
+}
+
+.menu-teiban__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 16px;
+  margin-top: 24px;
+
+  @include pc {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 36px;
+    margin-top: 40px;
+  }
+}
+
+.menu-teiban__photo {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background-color: $color-gray;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.menu-teiban__name {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  line-height: 1.6;
+
+  @include pc {
+    font-size: 1.6rem;
+  }
+}
+
+.menu-teiban__price {
+  color: $color-sub;
+  font-size: 1.4rem;
+  line-height: 1.6;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+// ===========================
+// お品書き（背景画像＋注意書き＋タブ）
+// ===========================
+.menu-main {
+  padding-block: 40px 48px;
+  background-color: $color-cream;
+  background-image: url('../../assets/images/menu/menu-bg.png');
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 100% auto;
+
+  @include pc {
+    padding-block: 48px 64px;
+  }
+}
+
+.menu-main__inner {
+  @include container;
+}
+
+.menu-main__notes {
+  margin-bottom: 24px;
+  color: $color-text;
+  line-height: 1.8;
+}
+
+.menu-main__lead {
+  font-size: 1.5rem;
+
+  @include pc {
+    font-size: 1.6rem;
+  }
+}
+
+.menu-main__note-list {
+  margin-top: 4px;
+  font-size: 1.4rem;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+// ===========================
+// タブ
+// ===========================
+.menu-tabs {
+  scroll-margin-top: 110px;
+}
+
+.menu-tabs__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background-color: $color-white;
+
+  @include pc {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.menu-tabs__tab {
+  padding: 14px 8px;
+  color: $color-white;
+  font-size: 1.4rem;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  background-color: $color-tab;
+  transition: background-color $transition;
+
+  @include pc {
+    padding: 16px 8px;
+    font-size: 1.6rem;
+  }
+
+  &:hover {
+    background-color: color.scale($color-tab, $lightness: -10%);
+  }
+
+  // 選択中
+  &[aria-selected='true'] {
+    background-color: $color-reserve;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-navy;
+    outline-offset: -4px;
+  }
+}
+
+.menu-tabs__panel {
+  padding: 24px 16px 32px;
+  background-color: rgba($color-white, 0.7);
+
+  @include pc {
+    padding: 40px 48px 48px;
+  }
+}
+
+// ===========================
+// パネルの中身
+// ===========================
+.menu-panel__lead {
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 2;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+
+  & + & {
+    margin-top: 0.5rem;
+  }
+}
+
+.menu-block {
+  margin-top: 28px;
+
+  @include pc {
+    margin-top: 36px;
+  }
+}
+
+.menu-block__title {
+  padding-left: 10px;
+  color: $color-text;
+  font-size: 1.7rem;
+  font-family: $font-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  border-left: 4px solid $color-reserve;
+
+  @include pc {
+    font-size: 2.0rem;
+  }
+}
+
+// セット（おまかせ・おきまり）横並び
+.menu-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  margin-top: 12px;
+  padding-left: 14px;
+
+  li {
+    display: flex;
+    gap: 1em;
+    font-size: 1.5rem;
+
+    @include pc {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.menu-set__price {
+  color: $color-navy;
+  font-weight: 500;
+}
+
+// お好み：幅に合わせて SP1列／タブレット2列／PC4列
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-min, 220px)), 1fr));
+  gap: 0 40px;
+  margin-top: 12px;
+
+  // 品名が長い一覧
+  &--md {
+    --col-min: 280px;
+  }
+
+  // 注記つき
+  &--lg {
+    --col-min: 400px;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 1.5rem;
+    border-bottom: 1px dotted $color-border;
+
+    @include pc {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.menu-list__name {
+  min-width: 0;
+}
+
+.menu-list__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu-list__note {
+  margin-top: 2px;
+  color: $color-sub;
+  font-size: 1.4rem;
+  line-height: 1.6;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+.menu-list__price {
+  color: $color-navy;
+  white-space: nowrap;
+}

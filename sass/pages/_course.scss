@@ -1,0 +1,223 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// カードの色（見出し＝濃い色、本文＝同色の35%）
+@mixin course-color($c) {
+  --course-color: #{$c};
+  --course-bg: #{rgba($c, 0.35)};
+}
+
+// ===========================
+// コース料理
+// ===========================
+.course-main {
+  padding-block: $section-padding-sp;
+  background-color: $color-white;
+  border-top: 24px solid $color-band;
+  box-shadow: 0 -1px 0 $color-band-line;
+
+  @include pc {
+    padding-block: $section-padding-pc;
+    border-top-width: 32px;
+  }
+}
+
+.course-main__inner {
+  @include container;
+}
+
+.course-main__lead {
+  margin-top: 16px;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.9;
+
+  @include pc {
+    margin-top: 20px;
+    font-size: 1.6rem;
+  }
+}
+
+// カード（PC3列／SP1列）
+.course-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 28px;
+
+  @include pc {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px;
+    max-width: 1050px;
+    margin: 40px auto 0;
+  }
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+
+  &--01 {
+    @include course-color($color-course-1);
+  }
+
+  &--02 {
+    @include course-color($color-course-2);
+  }
+
+  &--03 {
+    @include course-color($color-course-3);
+  }
+}
+
+.course-card__price {
+  padding: 8px;
+  color: $color-white;
+  font-family: $font-serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  background-color: var(--course-color);
+
+  @include pc {
+    padding: 8px 8px 9px;
+    font-size: 2.4rem;
+  }
+}
+
+.course-card__body {
+  flex: 1;
+  padding: 16px 20px 20px;
+  background-color: var(--course-bg);
+}
+
+.course-card__menu {
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.9;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+.course-card__drink {
+  margin-top: 8px;
+  color: $color-text;
+  font-size: 1.4rem;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+.course-notes {
+  margin-top: 28px;
+  color: $color-text;
+  font-size: 1.3rem;
+  line-height: 1.9;
+
+  @include pc {
+    max-width: 1050px;
+    margin-inline: auto;
+    font-size: 1.4rem;
+  }
+}
+
+// ===========================
+// 飲み放題メニュー
+// ===========================
+.course-drink {
+  padding-block: $section-padding-sp;
+  background-color: $color-white;
+
+  @include pc {
+    padding-block: $section-padding-pc;
+  }
+}
+
+.course-drink__inner {
+  @include container;
+}
+
+.course-drink__title {
+  padding-left: 10px;
+  color: $color-navy;
+  font-family: $font-serif;
+  font-size: 2.0rem;
+  font-weight: 500;
+  line-height: 1.5;
+  border-left: 4px solid $color-reserve;
+
+  @include pc {
+    font-size: 2.4rem;
+  }
+}
+
+.course-drink__sub {
+  margin-top: 4px;
+  padding-left: 14px;
+  color: $color-sub;
+  font-size: 1.4rem;
+
+  @include pc {
+    font-size: 1.5rem;
+  }
+}
+
+.course-drink__table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+
+  @include pc {
+    margin-top: 32px;
+  }
+
+  th,
+  td {
+    padding: 14px 0;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    text-align: left;
+    vertical-align: top;
+
+    @include pc {
+      font-size: 1.5rem;
+    }
+  }
+
+  th {
+    width: 170px;
+    padding-right: 16px;
+    color: $color-navy;
+    font-weight: 500;
+    border-bottom: 2px solid $color-navy;
+  }
+
+  td {
+    color: $color-text;
+    border-bottom: 1px solid $color-border;
+  }
+
+  // SP：項目名の下に内容を縦に並べる
+  @include sp {
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    th {
+      padding: 14px 0 4px;
+      border-bottom: 0;
+    }
+
+    td {
+      padding: 0 0 14px;
+    }
+  }
+}

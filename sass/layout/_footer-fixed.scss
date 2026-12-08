@@ -1,0 +1,63 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// SP 固定フッター 3ボタン
+// ===========================
+.sp-footer-btn {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: $sp-footer-btn-height;
+  z-index: 100;
+
+  @include pc {
+    display: none;
+  }
+}
+
+.sp-footer-btn__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 3px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  // 予約する（ネイビー）
+  &--tel {
+    color: $color-white;
+    background-color: $color-reserve;
+    border-right: 1px solid rgba($color-white, 0.15);
+  }
+
+  // アクセス（ライトグレー）
+  &--access {
+    color: $color-navy;
+    background-color: #f0f0ee;
+    border-right: 1px solid $color-border;
+  }
+
+  // クーポン（ゴールド）
+  &--coupon {
+    color: $color-brown;
+    background-color: $color-gold;
+    font-weight: 700;
+  }
+}
+
+.sp-footer-btn__icon {
+  width: 20px;
+  height: 20px;
+}

@@ -1,0 +1,158 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// S7：アクセスマップ＋店舗情報
+// ===========================
+.access-sec {
+  border-top: 24px solid $color-band; // SP：24px
+  padding-block: $section-padding-sp;
+  background-color: $color-white;
+  border-top: 24px solid $color-band;
+  box-shadow: 0 -1px 0 $color-band-line; // 帯の上端に1pxの線（レイアウトはずれません）
+
+  @include pc {
+    border-top-width: 32px; // PC：32px
+    padding-block: $section-padding-pc;
+    border-top-width: 32px;
+  }
+}
+
+.access-sec__inner {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include pc {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+}
+
+// ===========================
+// 左：Googleマップ
+// ===========================
+.access-sec__map {
+  width: 100%;
+  aspect-ratio: 16 / 10; // SP 16:9の比率とaspect-ratioで確保
+  overflow: hidden;
+  background-color: $color-gray;
+
+  @include pc {
+    flex: 0 1 640px;
+    height: 480px;
+    min-height: 360px;
+    aspect-ratio: auto;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ===========================
+// 右：店舗情報
+// ===========================
+.access-sec__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include pc {
+    flex: 0 1 420px;
+    min-width: 0;
+  }
+}
+
+// 定義リスト
+.access-sec__list {
+  display: flex;
+  flex-direction: column;
+}
+
+// 各行
+.access-sec__item {
+  display: flex;
+  padding-block: 4px;
+}
+
+// ラベル
+.access-sec__term {
+  flex: 0 0 88px;
+  color: $color-text;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+
+  @include pc {
+    width: 88px;
+    font-size: 1.6rem;
+  }
+}
+
+// 内容（dd）
+.access-sec__desc {
+  flex: 1;
+  color: $color-text;
+  font-size: 1.4rem;
+  line-height: 1.6;
+
+  @include pc {
+    font-size: 1.6rem;
+  }
+}
+
+// 補足テキスト
+.access-sec__note {
+  color: inherit;
+  font-size: inherit;
+}
+
+// TELリンク
+.access-sec__tel {
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+
+  // SPはタップで電話できることを示す
+  @include sp {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:hover {
+    color: $color-navy;
+  }
+}
+
+// 決済方法リスト
+.access-sec__payment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  li {
+    position: relative;
+    padding-left: 12px;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1.6;
+
+    &::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: inherit;
+    }
+
+    @include pc {
+      font-size: 1.6rem;
+    }
+  }
+}

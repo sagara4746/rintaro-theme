@@ -1,0 +1,49 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// セクションタイトル（共通）
+// ===========================
+
+// 2つの丸アイコン（ロゴモチーフ）
+.sec-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sec-icon__svg {
+  width: 36px;
+  height: 28px;
+}
+
+// タイトル共通（センター寄せ版）
+.sec-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: $color-navy;
+  font-size: 2.4rem;
+  font-family: $font-serif;
+  font-weight: 500;
+
+  @include pc {
+    font-size: 3.0rem;
+  }
+}
+
+// タイトル共通（左寄せ版・各ページで使用）
+.sec-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $color-navy;
+  font-size: 2.0rem;
+  font-family: $font-serif;
+  font-weight: 500;
+
+  @include pc {
+    font-size: 2.4rem;
+  }
+}

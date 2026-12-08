@@ -1,0 +1,50 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ===========================
+// ページトップへ戻るボタン
+// ===========================
+.page-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(#{$sp-footer-btn-height} + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: $color-navy;
+  background-color: $color-gold;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 90;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity $transition, visibility $transition, transform $transition, background-color $transition;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    background-color: color.scale($color-gold, $lightness: -8%);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor
+  }
+
+  @include pc {
+    right: 24px;
+    bottom:24px;
+    width: 48px;
+    height: 48px;
+  }
+}
